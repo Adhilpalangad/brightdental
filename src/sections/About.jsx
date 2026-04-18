@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import ToothAnatomyScene from '../three/ToothAnatomyScene'
+import { ToothAnatomyIllustration } from '../components/Illustrations'
 
 const inView = {
   initial: { opacity: 0, y: 36 },
@@ -17,10 +17,10 @@ const FEATS = [
 ]
 
 const ANATOMY_LABELS = [
-  { y: '12%', label: 'Enamel', color: '#a8ffe8', desc: 'Hardest tissue in the human body' },
-  { y: '30%', label: 'Dentin', color: '#ffe066', desc: 'Warm ivory layer beneath enamel' },
-  { y: '50%', label: 'Pulp', color: '#ff8a65', desc: 'Vital nerve & blood supply' },
-  { y: '75%', label: 'Cementum', color: '#c8b89a', desc: 'Root protective coating' },
+  { y: '14%', label: 'Enamel',   color: '#a8ffe8', desc: 'Hardest tissue in the body' },
+  { y: '32%', label: 'Dentin',   color: '#ffe066', desc: 'Warm ivory layer beneath enamel' },
+  { y: '52%', label: 'Pulp',     color: '#ff8a65', desc: 'Vital nerve & blood supply' },
+  { y: '72%', label: 'Cementum', color: '#c8b89a', desc: 'Root protective coating' },
 ]
 
 export default function About() {
@@ -32,11 +32,10 @@ export default function About() {
           gap: 80, alignItems: 'center',
         }} className="about-grid">
 
-          {/* 3D Anatomy scene side */}
+          {/* ── Left: image panel ──────────────────────────── */}
           <motion.div {...{ ...inView, transition: { ...inView.transition, delay: 0 } }}
             style={{ position: 'relative' }}
           >
-            {/* Canvas wrapper */}
             <div style={{
               width: '100%', aspectRatio: '4/5',
               background: 'linear-gradient(160deg, #0b3d35 0%, #0c7a6a 60%, #12a38e 100%)',
@@ -46,13 +45,13 @@ export default function About() {
             }}>
               {/* Grid overlay */}
               <div style={{
-                position: 'absolute', inset: 0, opacity: .06, zIndex: 1, pointerEvents: 'none',
+                position: 'absolute', inset: 0, opacity: .05, zIndex: 1, pointerEvents: 'none',
                 backgroundImage: 'repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0,rgba(255,255,255,.5) 1px,transparent 1px,transparent 44px),repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0,rgba(255,255,255,.5) 1px,transparent 1px,transparent 44px)',
               }} />
 
-              {/* 3D scene */}
+              {/* Tooth anatomy illustration */}
               <div style={{ position: 'absolute', inset: 0, zIndex: 2 }}>
-                <ToothAnatomyScene />
+                <ToothAnatomyIllustration />
               </div>
 
               {/* Anatomy labels */}
@@ -64,27 +63,27 @@ export default function About() {
                   viewport={{ once: true }}
                   transition={{ delay: 0.4 }}
                   style={{
-                    position: 'absolute', right: 16, top: y, zIndex: 10,
+                    position: 'absolute', right: 14, top: y, zIndex: 10,
                     display: 'flex', alignItems: 'center', gap: 8,
                   }}
                 >
                   <div style={{
-                    background: 'rgba(255,255,255,.1)', backdropFilter: 'blur(10px)',
-                    border: `1px solid ${color}40`, borderRadius: 8,
+                    background: 'rgba(0,0,0,.35)', backdropFilter: 'blur(10px)',
+                    border: `1px solid ${color}50`, borderRadius: 8,
                     padding: '4px 10px',
                   }}>
-                    <div style={{ fontSize: '.7rem', fontWeight: 700, color, lineHeight: 1 }}>{label}</div>
-                    <div style={{ fontSize: '.6rem', color: 'rgba(255,255,255,.55)', marginTop: 2 }}>{desc}</div>
+                    <div style={{ fontSize: '.68rem', fontWeight: 700, color, lineHeight: 1 }}>{label}</div>
+                    <div style={{ fontSize: '.58rem', color: 'rgba(255,255,255,.55)', marginTop: 2 }}>{desc}</div>
                   </div>
-                  <div style={{ width: 20, height: 1.5, background: color, opacity: 0.6 }} />
+                  <div style={{ width: 18, height: 1.5, background: color, opacity: 0.6 }} />
                 </motion.div>
               ))}
 
               {/* Title badge */}
               <div style={{
                 position: 'absolute', top: 16, left: 16, zIndex: 10,
-                background: 'rgba(0,0,0,.35)', backdropFilter: 'blur(12px)',
-                border: '1px solid rgba(168,255,232,.2)', borderRadius: 10,
+                background: 'rgba(0,0,0,.38)', backdropFilter: 'blur(12px)',
+                border: '1px solid rgba(168,255,232,.22)', borderRadius: 10,
                 padding: '7px 14px', color: '#a8ffe8',
                 fontSize: '.7rem', fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase',
               }}>
@@ -120,7 +119,7 @@ export default function About() {
               }}
             >
               <div style={{
-                width: 40, height: 40, background: 'rgba(12,122,106,.1)',
+                width: 40, height: 40, background: 'rgba(12,122,106,.10)',
                 borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" strokeWidth="2">
@@ -134,7 +133,7 @@ export default function About() {
             </motion.div>
           </motion.div>
 
-          {/* Content side */}
+          {/* ── Right: content ─────────────────────────────── */}
           <motion.div {...{ ...inView, transition: { ...inView.transition, delay: 0.15 } }}>
             <div className="section-tag">
               <div className="section-tag-dot" />&nbsp;About Our Clinic
@@ -177,7 +176,7 @@ export default function About() {
               ))}
             </div>
 
-            {/* Animated stat row */}
+            {/* Stat row */}
             <div style={{ display: 'flex', gap: 24, margin: '24px 0', flexWrap: 'wrap' }}>
               {[['10+', 'Years'], ['5000+', 'Patients'], ['4', 'Specialists'], ['98%', 'Satisfaction']].map(([n, l], i) => (
                 <motion.div key={i}

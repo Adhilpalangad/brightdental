@@ -1,6 +1,8 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 
+// ── To add a doctor photo: set photo to the image path, e.g. '/photos/dr-farha.jpg'
+// ── Place the image file inside the public/photos/ folder.
 const DOCTORS = [
   {
     name: 'Dr. Zaharathul Farha',
@@ -10,8 +12,8 @@ const DOCTORS = [
     accentColor: '#0c7a6a',
     desc: 'Leading the clinic with a decade of expertise in general and cosmetic dentistry. Known for compassionate, personalised care.',
     specialties: ['Cosmetic Dentistry', 'Smile Makeovers', 'General Care'],
-    slot: 'dr-farha',
     initials: 'ZF',
+    photo: null,  // set to '/photos/dr-farha.jpg' when available
   },
   {
     name: 'Dr. Nizamudheen',
@@ -21,8 +23,8 @@ const DOCTORS = [
     accentColor: '#2563eb',
     desc: 'Accomplished surgeon specialising in restorative and surgical procedures, bringing precision and confidence to every treatment.',
     specialties: ['Restorative', 'Oral Surgery', 'Implants'],
-    slot: 'dr-nizam',
     initials: 'NZ',
+    photo: null,  // set to '/photos/dr-nizam.jpg' when available
   },
   {
     name: 'Dr. Sajal K K',
@@ -32,8 +34,8 @@ const DOCTORS = [
     accentColor: '#ea580c',
     desc: 'Specialist in braces, clear aligners, and jaw alignment. Trusted by hundreds for a confident, lasting smile.',
     specialties: ['Braces', 'Clear Aligners', 'Jaw Alignment'],
-    slot: 'dr-sajal',
     initials: 'SK',
+    photo: null,  // set to '/photos/dr-sajal.jpg' when available
   },
   {
     name: 'Dr. Athul S Nath',
@@ -43,8 +45,8 @@ const DOCTORS = [
     accentColor: '#16a34a',
     desc: 'Gentle, child-friendly dental specialist. Makes every visit comfortable and stress-free for infants to teenagers.',
     specialties: ['Child Dentistry', 'Preventive Care', 'Habit Counselling'],
-    slot: 'dr-athul',
     initials: 'AN',
+    photo: null,  // set to '/photos/dr-athul.jpg' when available
   },
 ]
 
@@ -68,7 +70,7 @@ export default function Doctors() {
         <div style={{
           display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 24,
         }} className="doctors-grid">
-          {DOCTORS.map(({ name, role, tag, gradient, accentColor, desc, specialties, slot, initials }, i) => (
+          {DOCTORS.map(({ name, role, tag, gradient, accentColor, desc, specialties, initials, photo }, i) => (
             <motion.div key={i}
               initial={{ opacity: 0, y: 44 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -94,65 +96,79 @@ export default function Doctors() {
                 alignItems: 'center', justifyContent: 'center',
                 position: 'relative', overflow: 'hidden',
               }}>
-                {/* Dot pattern bg */}
+                {/* Top accent strip */}
                 <div style={{
-                  position: 'absolute', inset: 0, opacity: .06,
-                  backgroundImage: `radial-gradient(circle, ${accentColor} 1px, transparent 1px)`,
-                  backgroundSize: '18px 18px',
+                  position: 'absolute', top: 0, left: 0, right: 0, height: 4, zIndex: 3,
+                  background: `linear-gradient(90deg, ${accentColor}, ${accentColor}88)`,
                 }} />
 
-                {/* Concentric circles */}
-                {[110, 80, 55].map((s, ci) => (
-                  <div key={ci} style={{
-                    position: 'absolute',
-                    width: s, height: s, borderRadius: '50%',
-                    border: `1px solid ${accentColor}`,
-                    opacity: 0.08 + ci * 0.04,
-                  }} />
-                ))}
-
-                {/* Avatar circle */}
-                <motion.div
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{ duration: 3.5 + i * 0.4, repeat: Infinity, ease: 'easeInOut' }}
-                  style={{
-                    width: 82, height: 82, borderRadius: '50%',
-                    background: `linear-gradient(135deg, ${accentColor}22, ${accentColor}44)`,
-                    border: `2.5px solid ${accentColor}55`,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    position: 'relative', zIndex: 2,
-                    boxShadow: `0 8px 28px ${accentColor}30`,
-                  }}
-                >
-                  <span style={{
-                    fontFamily: "'Playfair Display', serif",
-                    fontSize: '1.6rem', fontWeight: 700, color: accentColor,
-                  }}>{initials}</span>
-                </motion.div>
-
-                {/* Slot label */}
-                <div style={{
-                  position: 'absolute', bottom: 10, left: '50%', transform: 'translateX(-50%)',
-                  fontSize: '.62rem', color: accentColor, opacity: .45, fontWeight: 600,
-                }}>
-                  {slot}.jpg — add photo
-                </div>
+                {photo ? (
+                  /* Real doctor photo */
+                  <img
+                    src={photo}
+                    alt={name}
+                    style={{
+                      position: 'absolute', inset: 0,
+                      width: '100%', height: '100%',
+                      objectFit: 'cover', objectPosition: 'top',
+                    }}
+                  />
+                ) : (
+                  /* Placeholder avatar */
+                  <>
+                    {/* Dot pattern */}
+                    <div style={{
+                      position: 'absolute', inset: 0, opacity: .06,
+                      backgroundImage: `radial-gradient(circle, ${accentColor} 1px, transparent 1px)`,
+                      backgroundSize: '18px 18px',
+                    }} />
+                    {/* Concentric circles */}
+                    {[110, 80, 55].map((s, ci) => (
+                      <div key={ci} style={{
+                        position: 'absolute',
+                        width: s, height: s, borderRadius: '50%',
+                        border: `1px solid ${accentColor}`,
+                        opacity: 0.08 + ci * 0.04,
+                      }} />
+                    ))}
+                    {/* Initials circle */}
+                    <motion.div
+                      animate={{ y: [0, -6, 0] }}
+                      transition={{ duration: 3.5 + i * 0.4, repeat: Infinity, ease: 'easeInOut' }}
+                      style={{
+                        width: 82, height: 82, borderRadius: '50%',
+                        background: `linear-gradient(135deg, ${accentColor}22, ${accentColor}44)`,
+                        border: `2.5px solid ${accentColor}55`,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        position: 'relative', zIndex: 2,
+                        boxShadow: `0 8px 28px ${accentColor}30`,
+                      }}
+                    >
+                      <span style={{
+                        fontFamily: "'Playfair Display', serif",
+                        fontSize: '1.6rem', fontWeight: 700, color: accentColor,
+                      }}>{initials}</span>
+                    </motion.div>
+                    {/* "Add photo" hint */}
+                    <div style={{
+                      position: 'absolute', bottom: 10, left: '50%', transform: 'translateX(-50%)',
+                      fontSize: '.60rem', color: accentColor, opacity: .38, fontWeight: 600,
+                      whiteSpace: 'nowrap',
+                    }}>
+                      Photo coming soon
+                    </div>
+                  </>
+                )}
 
                 {/* Hover overlay */}
                 <motion.div
                   initial={{ opacity: 0 }}
                   whileHover={{ opacity: 1 }}
                   style={{
-                    position: 'absolute', inset: 0,
+                    position: 'absolute', inset: 0, zIndex: 2,
                     background: `linear-gradient(to top, ${accentColor}BB 0%, transparent 60%)`,
                   }}
                 />
-
-                {/* Top accent strip */}
-                <div style={{
-                  position: 'absolute', top: 0, left: 0, right: 0, height: 4,
-                  background: `linear-gradient(90deg, ${accentColor}, ${accentColor}88)`,
-                }} />
               </div>
 
               {/* Info */}
